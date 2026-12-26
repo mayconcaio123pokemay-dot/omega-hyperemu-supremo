@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 [dependencies]
 aether-xdp-common = { path = "../aether-xdp-common" }
-aya-ebpf = "0.1"
+aya-ebpf = "0.2"

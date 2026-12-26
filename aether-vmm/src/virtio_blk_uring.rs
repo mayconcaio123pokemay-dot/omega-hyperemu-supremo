@@ -53,6 +53,7 @@ impl VirtioBlkUring {
         let disk = OpenOptions::new()
             .read(true)
             .write(true)
+            .create(true)
             .open(image_path)
             .map_err(|e| format!("Falha ao abrir imagem '{image_path}': {e}"))?;
 

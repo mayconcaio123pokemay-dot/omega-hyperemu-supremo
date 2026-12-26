@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install -y llvm-21-dev libclang-21-dev clang-21 libpolly-21-dev
           rustup toolchain install nightly-2025-10-01 --component rust-src
           LLVM_SYS_211_PREFIX=/usr/lib/llvm-21 cargo install bpf-linker --version 0.9.15 --no-default-features --features llvm-21
-          cargo +nightly-2025-10-01 build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
+          cargo +nightly-2025-10-01 build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release --ignore-rust-version
           ls -lh aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
           file aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
       - name: Anexar XDP na veth

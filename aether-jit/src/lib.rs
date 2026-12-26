@@ -9,7 +9,6 @@ use tier2_trace::{emit_x86_64_stub, optimize_trace};
 
 pub const HOT_THRESHOLD: u64 = 64;
 
-/// Motor multi-tier: Tier 0 (interpreta e conta) -> Tier 2 (trace otimizado + stub x86_64).
 pub struct MultiTierEngine {
     heat: HashMap<u64, u64>,
     pub compiled_traces: HashMap<u64, (Vec<IrOp>, Vec<u8>)>,
@@ -46,5 +45,38 @@ impl MultiTierEngine {
                 break;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tier2_constant_folding_and_x86_stub() {
+        let trace = vec![
+            IrOp::AddImm { dst: 1, src: 0, imm: 10 },
+            IrOp::AddImm { dst: 1, src: 1, imm: 32 },
+        ];
+        let mut engine = MultiTierEngine::new();
+        for _ in 0..HOT_THRESHOLD {
+            engine.record_and_maybe_compile(0x1000, &trace);
+        }
+        let (opt, mc) = engine.compiled_traces.get(&0x1000).expect("trace compilado");
+        assert_eq!(opt[1], IrOp::LoadImm { dst: 1, imm: 42 });
+        assert_eq!(mc[0], 0x48);
+        assert_eq!(mc[1], 0xB8);
+        assert_eq!(*mc.last().unwrap(), 0xC3);
+    }
+
+    #[test]
+    fn tier0_rv64i_addi_exec() {
+        // ADDI x1, x0, 7
+        let addi_x1_7: u32 = (7 << 20) | (0 << 15) | (0 << 12) | (1 << 7) | 0x13;
+        let mut st = Tier0State::new(0x0);
+        let engine = MultiTierEngine::new();
+        engine.run_cold(&mut st, &[addi_x1_7]);
+        assert_eq!(st.regs[1], 7);
+        assert_eq!(st.regs[0], 0);
     }
 }

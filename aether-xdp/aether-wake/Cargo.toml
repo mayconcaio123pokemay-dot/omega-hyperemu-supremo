@@ -2,6 +2,7 @@
 name = "aether-wake"
 version = "0.1.0"
 edition = "2021"
+
 [dependencies]
 aether-xdp-common = { path = "../aether-xdp-common" }
 aya = "0.13"

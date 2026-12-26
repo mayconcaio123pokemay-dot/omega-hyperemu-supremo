@@ -1,11 +1,11 @@
-# Ω HYPEREMU SUPREMO v18.0 × OMNIVM Ω v0.2
+# Ω HYPEREMU SUPREMO v19.0 × OMNIVM Ω v0.2
 
 Fusão do projeto **OMNIVM Ω** (plataforma superior ao QEMU: 10
 componentes, 4 motores) ao núcleo provado do **Ω HYPEREMU v1.0**.
 Atualização acumulativa: nada foi apagado — snapshot incremental,
 viagem no tempo, migração TCP, multicore e monitor continuam.
 
-## v18.0: Ω-Biblioteca Infinita gigante (+130 trilhões de linhas sobre a v10.0)
+## v19.0: Ω-Biblioteca Infinita gigante (+130 trilhões de linhas sobre a v10.0)
 
 O espaço sob demanda cresceu para **66.048.000 modelos
 endereçáveis** (34.400 variantes), **50.592.768.000 linhas
@@ -150,7 +150,7 @@ biblioteca de 1.470.720 linhas auditada módulo a módulo.
 KVM+bzImage), backends WHPX/HVF implementados, UEFI/virtio
 completo e GPU acelerada de verdade.
 
-## v18.0: fusão da plataforma Linux 24/7 conceitual
+## v19.0: fusão da plataforma Linux 24/7 conceitual
 `omnivm_plataforma.py provar` — provado em espaço de usuário sobre o núcleo:
 anel de checkpoints CoW com fork de produção e rollback, watchdog fora da VM
 com auto-cura e forense, wake-on-packet TCP (VM congelada acorda no primeiro
@@ -159,33 +159,36 @@ com auditoria (sem SSH público). Rota de kernel documentada, ainda não
 implementada: eBPF/XDP (aya), userfaultfd, io_uring, dm-verity/overlayfs,
 WireGuard/Noise sobre vsock e live handover por páginas sujas.
 
-## v18.0: Módulos 1+2+3 aether fundidos
+## v19.0: Módulos 1+2+3 aether fundidos
 - `aether-vmm/` (Rust): núcleo KVM fino + árvore CoW de snapshots 4 KiB
   (dirty log) + userfaultfd lazy paging (fork_lazy sem copiar RAM).
 - `aether-xdp/`: filtro XDP wake-on-packet + daemon aether-wake (fonte;
   compilar exige nightly/bpf-linker/root — comportamento já provado em
   userspace na plataforma 24/7).
 
-## v18.0: Módulo 4 + orquestrador unificado
+## v19.0: Módulo 4 + orquestrador unificado
 `aether-vmm/src/virtio_blk_uring.rs` (io_uring zero-copy, sem BQL) e
 `orchestrator.rs` (wake fork_lazy, checkpoint em anel, hibernação,
 auto-cura por rollback). Fronteira: loop vcpu.run + virtqueue + AF_XDP.
 
-## v18.0: Módulo 5 virtqueue + loop vCPU
+## v19.0: Módulo 5 virtqueue + loop vCPU
 `virtqueue.rs` split ring Acquire/Release + `vcpu_loop.rs` drenando
 QueueNotify direto ao io_uring. Smoke da virtqueue no binário.
 
-## v18.0: arquivo completo aether-vmm fundido
+## v19.0: arquivo completo aether-vmm fundido
 ZIP completo trazido por Maycon conferido arquivo a arquivo: mesmos
 Módulos 1-5 já fundidos e testados; mantida a versão provada no
 Codespaces (com vcpu_loop e aether-wake extras) + README original em
 aether-vmm/README-AETHER.md. Nada regrediu.
 
-## v18.0: aether-vmm v0.2 realmente completo fundido
+## v19.0: aether-vmm v0.2 realmente completo fundido
 Novidades do arquivo: `aether-jit/` (IR + tier0 interpretador + tier2
 trace, cargo test OK), buffer AF_XDP zero-drop, script build_rootfs e
 XDP atualizado. Mantida a base provada no Codespaces.
 
-## v18.0: aether-vmm v0.3 corrigido fundido
+## v19.0: aether-vmm v0.3 corrigido fundido
 uffd com poll() nao-bloqueante (Drop sem deadlock), aether-wake completo,
 aether-jit com 2 testes unitarios aprovados, LICENSE. Base provada mantida.
+
+## v19.0: aether-vmm v0.4 corrigido fundido
+uffd/virtio/jit/wake atualizados da v0.4; smoke e vcpu_loop provados mantidos.

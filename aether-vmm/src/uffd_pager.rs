@@ -63,6 +63,9 @@ impl UffdPager {
             // Espera até 20 ms por um evento; se não chegar, recheca `stop` e sai limpo no Drop
             let ready = unsafe { libc::poll(&mut pfd, 1, 20) };
             if ready < 0 {
+                if std::io::Error::last_os_error().raw_os_error() == Some(libc::EINTR) {
+                    continue;
+                }
                 break;
             }
             if ready == 0 {

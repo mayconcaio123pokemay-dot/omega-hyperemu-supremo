@@ -66,6 +66,7 @@ mod tests {
         assert_eq!(opt[1], IrOp::LoadImm { dst: 1, imm: 42 });
         assert_eq!(mc[0], 0x48);
         assert_eq!(mc[1], 0xB8);
+        assert_eq!(mc.len(), 11); // mov rax, 42 (10B) + ret (1B)
         assert_eq!(*mc.last().unwrap(), 0xC3);
     }
 

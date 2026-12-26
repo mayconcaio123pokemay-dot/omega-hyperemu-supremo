@@ -87,14 +87,18 @@ pub fn optimize_trace(ops: &[IrOp]) -> Vec<IrOp> {
 /// Em produção, gera código executável em página mmap(PROT_READ|PROT_EXEC).
 pub fn emit_x86_64_stub(ops: &[IrOp]) -> Vec<u8> {
     let mut code = Vec::new();
+    let mut last_imm: Option<i64> = None;
     for &op in ops {
         if let IrOp::LoadImm { dst, imm } = op {
             if dst == 1 {
-                // mov rax, imm64 (48 B8 <8 bytes>)
-                code.extend_from_slice(&[0x48, 0xB8]);
-                code.extend_from_slice(&imm.to_le_bytes());
+                last_imm = Some(imm);
             }
         }
+    }
+    if let Some(imm) = last_imm {
+        // mov rax, imm64 (48 B8 <8 bytes>) — apenas o valor final dobrado
+        code.extend_from_slice(&[0x48, 0xB8]);
+        code.extend_from_slice(&imm.to_le_bytes());
     }
     // ret (C3)
     code.push(0xC3);

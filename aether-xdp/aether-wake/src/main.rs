@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 mod af_xdp_buffer;
 
 use std::collections::HashMap as StdMap;
@@ -21,13 +22,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bytes = std::fs::read(&ebpf_path)?;
     let mut bpf = Ebpf::load(&bytes)?;
 
-    let program: &mut Xdp = bpf.program_mut("aether_wake_xdp").unwrap().try_into()?;
+    let program: &mut Xdp = bpf
+        .program_mut("aether_wake_xdp")
+        .ok_or("programa eBPF 'aether_wake_xdp' não encontrado")?
+        .try_into()?;
     program.load()?;
     program.attach(&iface, XdpFlags::default())?;
 
-    let mut vm_state: HashMap<_, u16, u8> = HashMap::try_from(bpf.map_mut("VM_STATE").unwrap())?;
-    let last_seen: HashMap<_, u16, u64> = HashMap::try_from(bpf.map("LAST_SEEN_NS").unwrap())?;
-    let mut wake_ring = RingBuf::try_from(bpf.map_mut("WAKE_EVENTS").unwrap())?;
+    let mut vm_state: HashMap<_, u16, u8> = HashMap::try_from(
+        bpf.map_mut("VM_STATE")
+            .ok_or("mapa 'VM_STATE' não encontrado")?,
+    )?;
+    let last_seen: HashMap<_, u16, u64> = HashMap::try_from(
+        bpf.map("LAST_SEEN_NS")
+            .ok_or("mapa 'LAST_SEEN_NS' não encontrado")?,
+    )?;
+    let mut wake_ring = RingBuf::try_from(
+        bpf.map_mut("WAKE_EVENTS")
+            .ok_or("mapa 'WAKE_EVENTS' não encontrado")?,
+    )?;
 
     vm_state.insert(MANAGED_PORT, STATE_SLEEPING, 0)?;
 

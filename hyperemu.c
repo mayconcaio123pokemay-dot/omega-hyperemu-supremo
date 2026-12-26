@@ -1,5 +1,5 @@
 /*
- * Ω HYPEREMU SUPREMO v18.0 × OMNIVM Ω v0.2 — fusão criada do zero para o Maycon.
+ * Ω HYPEREMU SUPREMO v19.0 × OMNIVM Ω v0.2 — fusão criada do zero para o Maycon.
  *
  * A v2.0 funde a arquitetura OMNIVM Ω (10 componentes, 4 motores) ao
  * núcleo provado da v1.0, sem apagar nada: Ω-Core escolhe o motor,
@@ -1864,7 +1864,7 @@ static int migrar_receber(VM *vm, int porta) {
 
 /* ---------------------------------------------------------- CLI */
 static void ajuda(void) {
-    puts("Ω HYPEREMU SUPREMO v18.0 × OMNIVM Ω v0.2");
+    puts("Ω HYPEREMU SUPREMO v19.0 × OMNIVM Ω v0.2");
     puts("  hyperemu run guest.bin [--cores N] [--ram MB] [--disk disco.img]");
     puts("                         [--max N] [--viagem-tempo INTERVALO]");
     puts("                         [--snapshot-in arq] [--snapshot-out arq]");
@@ -1886,7 +1886,7 @@ int main(int argc, char **argv) {
     const char *modo = argv[1];
     if (!strcmp(modo, "ajuda") || !strcmp(modo, "--help")) { ajuda(); return 0; }
     if (!strcmp(modo, "info")) {
-        puts("Ω HYPEREMU SUPREMO v18.0 × OMNIVM Ω v0.2 — fusão dos 10 componentes");
+        puts("Ω HYPEREMU SUPREMO v19.0 × OMNIVM Ω v0.2 — fusão dos 10 componentes");
         puts("OMNIVM ao núcleo v1.0: Ω-Core escolhe motor, Ω-JIT nativo,");
         puts("Ω-CPU Ω64+RISC-V64, Ω-Hypervisor KVM, Ω-App syscalls, snapshot");
         puts("incremental, viagem no tempo, migração TCP, monitor ΩMP2.");

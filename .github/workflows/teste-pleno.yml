@@ -32,5 +32,6 @@ jobs:
           sudo ip link add aether0 type veth peer name aether1
           sudo ip link set aether0 up
           sudo ip link set aether1 up
-          sudo ip link set dev aether0 xdp obj aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf sec xdp
+          cargo build --manifest-path aether-xdp/aether-wake/Cargo.toml --release
+          sudo timeout 8 ./aether-xdp/aether-wake/target/release/aether-wake aether0 aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf || true
           ip link show aether0

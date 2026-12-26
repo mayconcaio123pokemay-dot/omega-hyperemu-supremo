@@ -7,7 +7,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ligar KVM e userfaultfd
         run: |
-          ls -la /dev/kvm /dev/userfaultfd || true
           sudo chmod a+rw /dev/kvm /dev/userfaultfd
           sudo sysctl -w vm.unprivileged_userfaultfd=1
           uname -a; nproc; free -h
@@ -20,15 +19,17 @@ jobs:
       - name: Compilar eBPF/XDP
         continue-on-error: true
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq llvm clang libelf-dev > /dev/null
           rustup toolchain install nightly --component rust-src
-          cargo install bpf-linker || true
-          cd aether-xdp && cargo +nightly build -p aether-xdp-ebpf --target bpfel-unknown-none -Z build-std=core --release
-          ls -la target/bpfel-unknown-none/release/ || true
+          cargo install bpf-linker
+          cargo +nightly build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
+          find aether-xdp -name "aether-xdp-ebpf" -type f
       - name: Anexar XDP na interface
         continue-on-error: true
         run: |
           IFACE=$(ip route show default | awk '{print $5}')
-          echo "interface: $IFACE"
-          sudo ip link set dev $IFACE xdp obj aether-xdp/target/bpfel-unknown-none/release/aether-xdp-ebpf sec xdp || echo "XDP attach nao aplicado"
+          OBJ=$(find aether-xdp -name "aether-xdp-ebpf" -type f | head -1)
+          echo "interface: $IFACE objeto: $OBJ"
+          sudo ip link set dev $IFACE xdp obj $OBJ sec xdp && echo "XDP ANEXADO" || echo "XDP attach nao aplicado"
           ip link show $IFACE
           sudo ip link set dev $IFACE xdp off || true

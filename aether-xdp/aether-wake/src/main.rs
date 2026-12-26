@@ -30,15 +30,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     program.attach(&iface, XdpFlags::default())?;
 
     let mut vm_state: HashMap<_, u16, u8> = HashMap::try_from(
-        bpf.map_mut("VM_STATE")
+        bpf.take_map("VM_STATE")
             .ok_or("mapa 'VM_STATE' não encontrado")?,
     )?;
     let last_seen: HashMap<_, u16, u64> = HashMap::try_from(
-        bpf.map("LAST_SEEN_NS")
+        bpf.take_map("LAST_SEEN_NS")
             .ok_or("mapa 'LAST_SEEN_NS' não encontrado")?,
     )?;
     let mut wake_ring = RingBuf::try_from(
-        bpf.map_mut("WAKE_EVENTS")
+        bpf.take_map("WAKE_EVENTS")
             .ok_or("mapa 'WAKE_EVENTS' não encontrado")?,
     )?;
 

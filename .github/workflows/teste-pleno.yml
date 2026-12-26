@@ -22,9 +22,9 @@ jobs:
           sudo apt-get install -y libelf-dev pkg-config build-essential iproute2 wget gnupg lsb-release software-properties-common
           wget https://apt.llvm.org/llvm.sh && chmod +x llvm.sh && sudo ./llvm.sh 19
           sudo apt-get install -y llvm-19-dev libclang-19-dev clang-19 libpolly-19-dev
-          rustup toolchain install nightly --component rust-src
+          rustup toolchain install nightly-2025-01-15 --component rust-src
           LLVM_SYS_191_PREFIX=/usr/lib/llvm-19 cargo install bpf-linker --version 0.9.15 --no-default-features --features llvm-19
-          cargo +nightly build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
+          cargo +nightly-2025-01-15 build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
           ls -lh aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
           file aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
       - name: Anexar XDP na veth

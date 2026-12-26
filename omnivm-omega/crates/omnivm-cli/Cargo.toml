@@ -1,0 +1,14 @@
+[package]
+name = "omnivm-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "omnivm"
+path = "src/main.rs"
+
+[dependencies]
+omnivm-core = { path = "../omnivm-core" }
+omnivm-backends = { path = "../omnivm-backends" }

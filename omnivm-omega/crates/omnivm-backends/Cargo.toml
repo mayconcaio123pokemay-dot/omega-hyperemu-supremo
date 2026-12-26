@@ -1,0 +1,9 @@
+[package]
+name = "omnivm-backends"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[dependencies]
+omnivm-core = { path = "../omnivm-core" }

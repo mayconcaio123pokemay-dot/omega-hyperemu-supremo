@@ -1,0 +1,12 @@
+[package]
+name = "aether-vmm"
+version = "0.2.0"
+edition = "2021"
+description = "Módulos 1+2 fundidos ao Ω HYPEREMU: núcleo KVM + árvore CoW + userfaultfd lazy paging"
+
+[dependencies]
+kvm-ioctls = "0.19"
+kvm-bindings = { version = "0.10", features = ["fam-wrappers"] }
+libc = "0.2"
+userfaultfd = "0.8"
+io-uring = "0.7"

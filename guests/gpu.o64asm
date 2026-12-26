@@ -1,0 +1,23 @@
+; Ω-GPU Bridge: degradê RGB565 320x200 no framebuffer, dump PPM
+inicio:
+    MOVI R1, 262144
+    MOVI R2, 0
+    MOVI R3, 64000
+loop:
+    AND R4, R2, 31
+    SHL R4, R4, 11
+    AND R5, R2, 63
+    SHL R5, R5, 5
+    OR R4, R4, R5
+    AND R6, R2, 31
+    OR R4, R4, R6
+    STORE16 [R1], R4
+    ADD R1, R1, 2
+    INC R2
+    JNE R2, R3, loop
+    LI R10, 4026531840
+    MOVI R0, 262144
+    STORE [R10+120], R0
+    MOVI R0, 1
+    STORE [R10+112], R0
+    HALT

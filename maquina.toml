@@ -1,0 +1,8 @@
+# Ω-Control: máquina declarativa do HYPEREMU × OMNIVM
+nome = "fib-supremo"
+arquitetura = "omega64"
+guest = "guests/fib.bin"
+disco = "hyperemu-disco.img"
+cores = 1
+ram_mb = 256
+acelerador = "adaptativo"

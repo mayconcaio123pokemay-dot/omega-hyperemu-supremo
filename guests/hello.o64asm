@@ -1,0 +1,13 @@
+; Guest de prova: imprime pela UART MMIO
+inicio:
+    LI R10, 4026531840
+    MOVI R1, msg
+loop:
+    LOAD8 R2, [R1]
+    JZ R2, fim
+    STORE8 [R10], R2
+    INC R1
+    JMP loop
+fim:
+    HALT
+msg: .asciz "HYPEREMU OK\n"

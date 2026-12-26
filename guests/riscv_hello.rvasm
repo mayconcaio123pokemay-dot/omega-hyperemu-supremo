@@ -1,0 +1,43 @@
+; Guest RISC-V64: UART 0x10000000, Fibonacci(20), finisher 0x100000
+inicio:
+    li sp, 0x80100000
+    li t0, 0x10000000
+    li a0, msg
+imprime:
+    lb a1, 0(a0)
+    beqz a1, fib_inicio
+    sb a1, 0(t0)
+    addi a0, a0, 1
+    jal imprime
+fib_inicio:
+    li a0, 0
+    li a1, 1
+    li a2, 20
+fib:
+    add a3, a0, a1
+    mv a0, a1
+    mv a1, a3
+    addi a2, a2, -1
+    bnez a2, fib
+    li a4, 0
+digitos:
+    li a5, 10
+    rem a6, a0, a5
+    addi sp, sp, -8
+    sd a6, 0(sp)
+    addi a4, a4, 1
+    div a0, a0, a5
+    bnez a0, digitos
+mostra:
+    ld a6, 0(sp)
+    addi sp, sp, 8
+    addi a6, a6, 48
+    sb a6, 0(t0)
+    addi a4, a4, -1
+    bnez a4, mostra
+    li a6, 10
+    sb a6, 0(t0)
+    li t1, 0x100000
+    li a6, 0x5555
+    sw a6, 0(t1)
+msg: .asciz "RISCV64 FIB20="

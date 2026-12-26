@@ -1,0 +1,31 @@
+; Rede loopback + registrador cognitivo + RNG + relógio
+inicio:
+    LI R10, 4026531840
+    MOVI R0, 82
+    STORE [R10+64], R0
+    LOAD R1, [R10+64]
+    MOVI R2, 82
+    JNE R1, R2, erro
+    MOVI R0, 123
+    STORE [R10+96], R0
+    LOAD R1, [R10+96]
+    MOVI R2, 123
+    JNE R1, R2, erro
+    RAND R1
+    JZ R1, erro
+    TIME R1
+    JZ R1, erro
+    MOVI R1, msg_ok
+    JMP imprime
+erro:
+    MOVI R1, msg_erro
+imprime:
+    LOAD8 R2, [R1]
+    JZ R2, fim
+    STORE8 [R10], R2
+    INC R1
+    JMP imprime
+fim:
+    HALT
+msg_ok: .asciz "DISPOSITIVOS OK\n"
+msg_erro: .asciz "DISPOSITIVOS ERRO\n"

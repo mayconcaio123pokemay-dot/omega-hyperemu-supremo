@@ -1,0 +1,39 @@
+; Fibonacci(50) em 64 bits, impresso em decimal pelo guest
+inicio:
+    LI R10, 4026531840
+    MOVI R1, msg
+    CALL imprime
+    MOVI R1, 0
+    MOVI R2, 1
+    MOVI R3, 50
+fib:
+    ADD R4, R1, R2
+    MOV R1, R2
+    MOV R2, R4
+    DEC R3
+    JNZ R3, fib
+    MOVI R6, 0
+digitos:
+    MOD R7, R1, 10
+    PUSH R7
+    INC R6
+    DIV R1, R1, 10
+    JNZ R1, digitos
+mostra:
+    POP R7
+    ADD R7, R7, 48
+    STORE8 [R10], R7
+    DEC R6
+    JNZ R6, mostra
+    MOVI R0, 10
+    STORE8 [R10], R0
+    HALT
+imprime:
+    LOAD8 R2, [R1]
+    JZ R2, volta
+    STORE8 [R10], R2
+    INC R1
+    JMP imprime
+volta:
+    RET
+msg: .asciz "FIB50="

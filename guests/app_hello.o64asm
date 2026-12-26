@@ -1,0 +1,11 @@
+; Ω-App: programa sem sistema operacional, só syscalls
+inicio:
+    MOVI R0, 1
+    MOVI R1, 1
+    MOVI R2, msg
+    MOVI R3, 12
+    SYSCALL
+    MOVI R0, 2
+    MOVI R1, 0
+    SYSCALL
+msg: .asciz "OMNI-APP OK\n"

@@ -1,0 +1,4 @@
+nome = "riscv-prova"
+arquitetura = "riscv64"
+guest = "guests/riscv_hello.bin"
+ram_mb = 64

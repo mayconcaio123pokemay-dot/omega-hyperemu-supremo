@@ -1,0 +1,10 @@
+; 50 milhões de voltas x 3 instruções = 150 milhões de instruções
+inicio:
+    MOVI R1, 50000000
+    MOVI R3, 1
+    MOVI R2, 0
+loop:
+    ADD R2, R2, R3
+    DEC R1
+    JNZ R1, loop
+    HALT

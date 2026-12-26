@@ -17,19 +17,18 @@ jobs:
       - name: AETHER-JIT
         run: cd aether-jit && cargo test --release
       - name: Compilar eBPF/XDP
-        continue-on-error: true
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq llvm clang libelf-dev > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y llvm clang libelf-dev libclang-dev pkg-config build-essential iproute2
           rustup toolchain install nightly --component rust-src
-          cargo install bpf-linker
+          cargo install bpf-linker --no-default-features
           cargo +nightly build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
-          find aether-xdp -name "aether-xdp-ebpf" -type f
-      - name: Anexar XDP na interface
-        continue-on-error: true
+          ls -lh aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
+          file aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
+      - name: Anexar XDP na veth
         run: |
-          IFACE=$(ip route show default | awk '{print $5}')
-          OBJ=$(find aether-xdp -name "aether-xdp-ebpf" -type f | head -1)
-          echo "interface: $IFACE objeto: $OBJ"
-          sudo ip link set dev $IFACE xdp obj $OBJ sec xdp && echo "XDP ANEXADO" || echo "XDP attach nao aplicado"
-          ip link show $IFACE
-          sudo ip link set dev $IFACE xdp off || true
+          sudo ip link add aether0 type veth peer name aether1
+          sudo ip link set aether0 up
+          sudo ip link set aether1 up
+          sudo ip link set dev aether0 xdp obj aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf sec xdp
+          ip link show aether0

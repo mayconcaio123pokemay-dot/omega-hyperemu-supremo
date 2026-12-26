@@ -19,9 +19,9 @@ jobs:
       - name: Compilar eBPF/XDP
         run: |
           sudo apt-get update
-          sudo apt-get install -y llvm clang libelf-dev libclang-dev pkg-config build-essential iproute2
+          sudo apt-get install -y llvm-18 clang-18 libelf-dev libclang-18-dev llvm-18-dev pkg-config build-essential iproute2
           rustup toolchain install nightly --component rust-src
-          cargo install bpf-linker --no-default-features
+          LLVM_SYS_181_PREFIX=/usr/lib/llvm-18 cargo install bpf-linker --version 0.9.15 --no-default-features --features llvm-18
           cargo +nightly build --manifest-path aether-xdp/aether-xdp-ebpf/Cargo.toml --target bpfel-unknown-none -Z build-std=core --release
           ls -lh aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
           file aether-xdp/aether-xdp-ebpf/target/bpfel-unknown-none/release/aether-xdp-ebpf
